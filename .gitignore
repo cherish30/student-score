@@ -1,0 +1,5 @@
+*.o
+student-score
+student-score.exe
+*.exe
+.DS_Store

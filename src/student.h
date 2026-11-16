@@ -20,5 +20,6 @@ typedef struct {
 void table_init(StudentTable *t);
 int table_add(StudentTable *t, int id, const char *name, const int scores[COURSE_NUM]);
 int table_find(const StudentTable *t, int id);
+void table_sort_by_average(StudentTable *t);
 
 #endif /* STUDENT_H */

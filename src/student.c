@@ -12,7 +12,7 @@ int table_add(StudentTable *t, int id, const char *name, const int scores[COURSE
     int i;
     Student *s;
 
-    if (t->count > MAX_STUDENTS) {
+    if (t->count >= MAX_STUDENTS) {
         return -1;
     }
     s = &t->items[t->count];
@@ -36,4 +36,21 @@ int table_find(const StudentTable *t, int id)
         }
     }
     return -1;
+}
+
+void table_sort_by_average(StudentTable *t)
+{
+    int i, j;
+    Student tmp;
+
+    for (i = 0; i < t->count - 1; i++) {
+        for (j = 0; j < t->count - 1 - i; j++) {
+            if (score_average(t->items[j].scores, COURSE_NUM) <
+                score_average(t->items[j + 1].scores, COURSE_NUM)) {
+                tmp = t->items[j];
+                t->items[j] = t->items[j + 1];
+                t->items[j + 1] = tmp;
+            }
+        }
+    }
 }

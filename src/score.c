@@ -19,7 +19,8 @@ int score_average(const int scores[], int n)
         return 0;
     }
     sum = score_sum(scores, n);
-    return sum / n;
+    /* 整除会直接截断，先加半个单位再除，实现四舍五入。 */
+    return (sum + n / 2) / n;
 }
 
 char score_grade(int average)

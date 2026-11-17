@@ -4,17 +4,18 @@
 
 static void print_header(void)
 {
-    printf("%-8s %-12s %6s %6s %6s %8s\n",
-           "学号", "姓名", "课程1", "课程2", "课程3", "平均分");
-    printf("------------------------------------------------\n");
+    printf("%-10s %-8s %5s %5s %5s %6s %4s\n",
+           "学号", "姓名", "课程1", "课程2", "课程3", "平均分", "等级");
+    printf("------------------------------------------------------\n");
 }
 
 static void print_one(const Student *s)
 {
     int avg = score_average(s->scores, COURSE_NUM);
 
-    printf("%-8d %-12s %6d %6d %6d %8d\n",
-           s->id, s->name, s->scores[0], s->scores[1], s->scores[2], avg);
+    printf("%-10d %-8s %5d %5d %5d %6d %4c\n",
+           s->id, s->name, s->scores[0], s->scores[1], s->scores[2],
+           avg, score_grade(avg));
 }
 
 int main(void)
@@ -39,5 +40,7 @@ int main(void)
     for (i = 0; i < table.count; i++) {
         print_one(&table.items[i]);
     }
+    printf("------------------------------------------------------\n");
+    printf("提示：成绩等级 A>=90 B>=80 C>=70 D>=60 其余为 F\n");
     return 0;
 }

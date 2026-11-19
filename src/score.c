@@ -23,6 +23,32 @@ int score_average(const int scores[], int n)
     return (sum + n / 2) / n;
 }
 
+double score_point(int average)
+{
+    if (average >= 90) {
+        return 4.0;
+    }
+    if (average >= 85) {
+        return 3.7;
+    }
+    if (average >= 80) {
+        return 3.3;
+    }
+    if (average >= 75) {
+        return 3.0;
+    }
+    if (average >= 70) {
+        return 2.7;
+    }
+    if (average >= 65) {
+        return 2.3;
+    }
+    if (average >= 60) {
+        return 2.0;
+    }
+    return 0.0;
+}
+
 char score_grade(int average)
 {
     if (average >= 90) {

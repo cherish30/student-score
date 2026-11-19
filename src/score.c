@@ -44,7 +44,7 @@ double score_point(int average)
         return 2.3;
     }
     if (average >= 60) {
-        return 2.0;
+        return 1.0;   /* 60~64 分段按及格线记 1.0 绩点 */
     }
     return 0.0;
 }

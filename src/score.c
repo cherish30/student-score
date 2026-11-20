@@ -20,7 +20,7 @@ int score_average(const int scores[], int n)
     }
     sum = score_sum(scores, n);
     /* 整除会直接截断，先加半个单位再除，实现四舍五入。 */
-    return (sum + n / 2) / n;
+    return (sum * 2 + n) / (2 * n);
 }
 
 double score_point(int average)

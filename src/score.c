@@ -19,8 +19,8 @@ int score_average(const int scores[], int n)
         return 0;
     }
     sum = score_sum(scores, n);
-    /* 整除会直接截断，先加半个单位再除，实现四舍五入。 */
-    return (sum * 2 + n) / (2 * n);
+    /* 与林晓阳讨论后统一采用浮点写法：先加 0.5 再向零取整。 */
+    return (int)((double)sum / n + 0.5);
 }
 
 double score_point(int average)
